@@ -1,28 +1,30 @@
 /* ============================================================
-   STARFALL — Rev A
+   STARFALL — Rev B
    Starfall Hill Stables theme · JDC
    Usage: <html data-theme="starfall" data-shade="hayloft">
           shades: "hayloft" (light, default) | "nightcheck" (dark)
           no data-shade: follows prefers-color-scheme
-   Fonts: Work Sans (500,600,700) + Literata (400,600)
+   Fonts: Young Serif + Alegreya (400,500,700) + Alegreya Sans (400,500,700)
+          + Alegreya Sans SC (500,700)
    Script: starfall-sky.js draws the hero sky
    Spec: starfall.md
    ============================================================ */
 
 [data-theme="starfall"] {
-  --font-display: 'Work Sans', 'Avenir Next', 'Segoe UI', sans-serif;
-  --font-label: 'Work Sans', 'Avenir Next', 'Segoe UI', sans-serif;
-  --font-body: 'Literata', Georgia, serif;
+  --font-display: 'Young Serif', 'Iowan Old Style', Georgia, serif;
+  --font-label: 'Alegreya Sans SC', 'Alegreya Sans', 'Gill Sans', sans-serif;   /* small caps */
+  --font-data: 'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif;
+  --font-body: 'Alegreya', 'Iowan Old Style', Georgia, serif;
   /* The night over the hill. Fixed: the hero is night in both shades. */
   --sky-top: #0C0F17; --sky-low: #1D2540; --starlight: #E9E6DA;
 }
 
 /* ---- SHADE: HAYLOFT (light) — oat straw in loft light, never white, never parchment ---- */
 [data-theme="starfall"] {
-  --bg: #ECE7D6;  --bg-panel: #F5F1E4;  --bg-inset: #E0DAC6;
-  --line: #CFC8B1; --line-strong: #A9A188;
-  --text: #1B2030; --text-2: #4C5060; --text-3: #6F7280;
-  --saddle: #7A4A2A; --kicker: #A3302B; --timothy: #456530; --stallbrass: #7D6226;
+  --bg: #EAE6D9;  --bg-panel: #F3F0E5;  --bg-inset: #DEDACA;
+  --line: #CDC7B3; --line-strong: #A39C87;
+  --text: #1F2330; --text-2: #4C5060; --text-3: #6F7280;
+  --saddle: #6D4D37; --kicker: #90423E; --timothy: #475D38; --stallbrass: #6F5D34;
   color-scheme: light;
 }
 
@@ -33,7 +35,7 @@
     --bg: #11141D;  --bg-panel: #181C28;  --bg-inset: #202533;
     --line: #2C3244; --line-strong: #434A60;
     --text: #E9E6DA; --text-2: #A6A9B6; --text-3: #7F8394;
-    --saddle: #CF9A68; --kicker: #E5746A; --timothy: #96B878; --stallbrass: #CDAA55;
+    --saddle: #BF9A78; --kicker: #D1847E; --timothy: #97AE82; --stallbrass: #BAA268;
     color-scheme: dark;
   }
 }
@@ -41,7 +43,7 @@
   --bg: #11141D;  --bg-panel: #181C28;  --bg-inset: #202533;
   --line: #2C3244; --line-strong: #434A60;
   --text: #E9E6DA; --text-2: #A6A9B6; --text-3: #7F8394;
-  --saddle: #CF9A68; --kicker: #E5746A; --timothy: #96B878; --stallbrass: #CDAA55;
+  --saddle: #BF9A78; --kicker: #D1847E; --timothy: #97AE82; --stallbrass: #BAA268;
   color-scheme: dark;
 }
 
@@ -52,8 +54,9 @@
 [data-theme="starfall"] body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 18.5px;                       /* Alegreya runs small */
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums;     /* figures sit in the line of prose */
   background: var(--bg);
   color: var(--text);
   transition: background .25s, color .25s;
@@ -65,50 +68,65 @@
    --text    values, content, headlines
    --text-2  every label, key, column header, section name
    --text-3  pure annotation only
-   Display, labels, tables, data = Work Sans. Prose = Literata.
+   Display = Young Serif. Labels = Alegreya Sans SC (true small caps, typed
+   in Title Case). Tables and data = Alegreya Sans, lining tabular figures.
+   Prose = Alegreya, old-style figures.
 */
 [data-theme="starfall"] h1,
 [data-theme="starfall"] h2,
 [data-theme="starfall"] h3 {
   font-family: var(--font-display);
+  font-weight: 400;                        /* Young Serif has one weight */
   color: var(--text);
-  line-height: 1.12;
-  letter-spacing: -.01em;
+  line-height: 1.14;
   margin: 0 0 .5em;
 }
-[data-theme="starfall"] h1 { font-weight: 700; font-size: clamp(34px, 6vw, 56px); }
-[data-theme="starfall"] h2 { font-weight: 700; font-size: 25px; }
-[data-theme="starfall"] h3 { font-weight: 600; font-size: 18px; }
+[data-theme="starfall"] h1 { font-size: clamp(36px, 6.2vw, 60px); }
+[data-theme="starfall"] h2 { font-size: 27px; }
+[data-theme="starfall"] h3 { font-size: 19.5px; }
 
-.eyebrow, .label, th, .data {
-  font-family: var(--font-label);
-  font-variant-numeric: tabular-nums;
-}
+.eyebrow, .label { font-family: var(--font-label); }
+th, .data { font-family: var(--font-data); font-variant-numeric: lining-nums tabular-nums; }
 .eyebrow {
-  font-weight: 600; font-size: 12px;
-  letter-spacing: .16em; text-transform: uppercase;
+  font-weight: 700; font-size: 15px;
+  letter-spacing: .14em;
   color: var(--saddle);
 }
-.label { font-weight: 500; color: var(--text-2); }
-.annotation { font-family: var(--font-label); font-size: 12px; color: var(--text-3); }
+.label { font-weight: 500; letter-spacing: .06em; color: var(--text-2); }
+.annotation { font-family: var(--font-body); font-style: italic; font-size: 14.5px; color: var(--text-3); }
 
-/* Section rule — saddle, structural. */
-.section-rule { border: 0; border-top: 1px solid var(--saddle); margin: 40px 0 24px; }
+/* Section rule — a thick-and-thin double rule broken by a four-point star.
+   <hr class="section-rule"> */
+.section-rule {
+  border: 0; height: 13px; margin: 44px 0 26px; position: relative; overflow: visible;
+  background:
+    linear-gradient(var(--saddle), var(--saddle)) left  4px / calc(50% - 18px) 2px no-repeat,
+    linear-gradient(var(--saddle), var(--saddle)) left  8px / calc(50% - 18px) 1px no-repeat,
+    linear-gradient(var(--saddle), var(--saddle)) right 4px / calc(50% - 18px) 2px no-repeat,
+    linear-gradient(var(--saddle), var(--saddle)) right 8px / calc(50% - 18px) 1px no-repeat;
+}
+.section-rule::after, .star {
+  content: ""; display: block; width: 13px; height: 13px; background: var(--saddle);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+.section-rule::after { position: absolute; left: 50%; top: 0; margin-left: -6.5px; }
+.star { display: inline-block; }
 
 /* ============ PANEL + SADDLE STITCH ============
-   A dashed saddle line 5px inside the top edge: the stitch row along a
-   strap. Top edge only, square corners. Never a corner bracket (Toolpath)
-   or a corner tick (Benchmark). */
+   A leather patch: a firm edge, and a row of saddle stitching 5px inside
+   it on all four sides. Never a corner bracket (Toolpath) or a corner
+   tick (Benchmark). */
 .panel {
   position: relative;
   background: var(--bg-panel);
-  border: 1px solid var(--line);
-  padding: 24px 24px 22px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 28px 28px 26px;
 }
 .panel::before {
-  content: ""; position: absolute; top: 5px; left: 10px; right: 10px;
-  border-top: 1.5px dashed var(--saddle);
-  opacity: .75; pointer-events: none;
+  content: ""; position: absolute; inset: 5px;
+  border: 1.5px dashed var(--saddle); border-radius: 2px;
+  opacity: .55; pointer-events: none;
 }
 
 /* ============ STARFALL HERO ============
@@ -128,37 +146,39 @@
 @media (max-width: 560px) { .hero .sky .meteor { opacity: .4; } .hero .sky .hill { height: 64px; } .hero { padding: 44px 0 96px; } }
 .hero > :not(.sky) { position: relative; z-index: 1; }
 [data-theme="starfall"] .hero h1 { color: var(--starlight); }
-.hero .eyebrow { color: #CF9A68; }
-.hero .lede { color: #B9BBC6; max-width: 34em; margin: 0; }
+.hero .eyebrow { color: #BF9A78; }
+.hero .lede { color: #B9BBC6; max-width: 32em; margin: 0; font-style: italic; font-size: 1.08em; }
 
 /* ============ STALL CARD ROWS ============
-   Key and value on a ruled line, as on the card on a stall door.
+   Key and value on a dotted ledger line, as on the card on a stall door.
    <dl class="stall"><div><dt>Feed</dt><dd>2 flakes timothy</dd></div>…</dl> */
-.stall { margin: 0; font-family: var(--font-label); font-variant-numeric: tabular-nums; font-size: 14.5px; }
-.stall > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--line); }
-.stall dt { color: var(--text-2); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.stall { margin: 0; font-family: var(--font-data); font-variant-numeric: lining-nums tabular-nums; font-size: 16.5px; }
+.stall > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1.5px dotted var(--line-strong); }
+.stall dt { font-family: var(--font-label); color: var(--text-2); font-weight: 700; font-size: 15px; letter-spacing: .08em; white-space: nowrap; }
 .stall dd { margin: 0; color: var(--text); text-align: right; }
-.stall .total { border-bottom: 2px solid var(--kicker); }
-.stall .total dt, .stall .total dd { color: var(--kicker); font-weight: 600; }
+.stall .total { border-bottom: 3px double var(--kicker); }
+.stall .total dt, .stall .total dd { color: var(--kicker); font-weight: 700; }
 
 /* ============ CALLOUTS ============
-   3px left rule. Never centered, never a rounded card. */
+   A double left rule, thick then thin. Never centered, never a rounded card. */
 .callout {
   border-left: 3px solid var(--line-strong);
+  box-shadow: inset 3px 0 0 var(--bg-panel), inset 4px 0 0 var(--line-strong);
   background: var(--bg-panel);
-  padding: 14px 18px;
+  padding: 14px 18px 14px 22px;
   border-radius: 0;
 }
-.callout.risk { border-left-color: var(--kicker); }
-.callout.rec  { border-left-color: var(--timothy); }
+.callout.risk { border-left-color: var(--kicker);  box-shadow: inset 3px 0 0 var(--bg-panel), inset 4px 0 0 var(--kicker); }
+.callout.rec  { border-left-color: var(--timothy); box-shadow: inset 3px 0 0 var(--bg-panel), inset 4px 0 0 var(--timothy); }
 
 /* ============ TAIL-RIBBON STATUS ============
-   Always a ribbon plus text: DUE, PAID, VET HOLD. The ribbon is the
+   Always a ribbon plus text: Due, Paid, Vet Hold. The ribbon is the
    forked tail of a show ribbon, in the status color. */
 .status {
   display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--font-label); font-weight: 600; font-size: 11.5px;
-  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  font-family: var(--font-label); font-weight: 700; font-size: 14.5px;
+  letter-spacing: .08em; white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--saddle);
 }
 .status::before {
@@ -168,12 +188,43 @@
 .status.risk { color: var(--kicker); }
 .status.ok   { color: var(--timothy); }
 
-/* ============ TABLE ============ */
-.table { width: 100%; border-collapse: collapse; font-family: var(--font-label); font-variant-numeric: tabular-nums; font-size: 14.5px; }
-.table th { text-align: left; font-weight: 600; color: var(--text-2); letter-spacing: .1em; text-transform: uppercase; font-size: 11.5px; border-bottom: 1px solid var(--line-strong); padding: 8px 10px; }
-.table td { border-bottom: 1px solid var(--line); padding: 8px 10px; color: var(--text); }
+/* ============ TABLE ============
+   A ledger: double rule under the head, and the bookkeeper's double
+   underline beneath a total. */
+.table { width: 100%; border-collapse: collapse; font-family: var(--font-data); font-variant-numeric: lining-nums tabular-nums; font-size: 16.5px; }
+.table th { font-family: var(--font-label); text-align: left; font-weight: 700; color: var(--text-2); letter-spacing: .08em; font-size: 15px; border-bottom: 3px double var(--line-strong); padding: 8px 10px; }
+.table td { border-bottom: 1.5px dotted var(--line-strong); padding: 8px 10px; color: var(--text); }
 .table td.num, .table th.num { text-align: right; }
-.table tr.total td { border-bottom: 2px solid var(--kicker); color: var(--kicker); font-weight: 600; }
+.table tr.total td { border-bottom: 3px double var(--kicker); color: var(--kicker); font-weight: 700; }
+
+/* ============ CONTROLS ============
+   A button is a small engraved plate. A field is a blank on a paper form:
+   one ruled line to write on. */
+.btn {
+  font-family: var(--font-label); font-weight: 700; font-size: 15.5px; letter-spacing: .1em;
+  color: var(--text); background: var(--bg-inset);
+  border: 1.5px solid var(--saddle); border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--bg-inset), inset 0 0 0 3px var(--saddle);
+  padding: 9px 20px 10px; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.btn:hover { background: var(--saddle); color: var(--bg-panel); box-shadow: inset 0 0 0 2px var(--saddle), inset 0 0 0 3px var(--bg-panel); }
+.btn.primary { background: var(--saddle); color: var(--bg-panel); box-shadow: inset 0 0 0 2px var(--saddle), inset 0 0 0 3px var(--bg-panel); }
+.btn.primary:hover { filter: brightness(1.12); }
+.hero .btn { background: transparent; color: var(--starlight); border-color: #BF9A78; box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 3px rgba(191,154,120,.55); }
+.hero .btn:hover { background: #BF9A78; color: #11141D; }
+
+.field { display: block; }
+.field > span { display: block; font-family: var(--font-label); font-weight: 700; font-size: 15px; letter-spacing: .08em; color: var(--text-2); }
+.field input, .field select, .field textarea {
+  width: 100%; font: inherit; font-family: var(--font-data); font-size: 17px; color: var(--text);
+  background: transparent; border: 0; border-bottom: 1.5px solid var(--text-2); border-radius: 0;
+  padding: 5px 2px 4px; height: 36px;
+}
+.field textarea { height: auto; }
+.field input::placeholder { color: var(--text-3); font-style: italic; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-bottom: 3px double var(--kicker); padding-bottom: 2.5px; }
+[data-theme="starfall"] input[type="checkbox"], [data-theme="starfall"] input[type="radio"] { accent-color: var(--saddle); width: 17px; height: 17px; vertical-align: -2px; }
 
 /* ============ THE SIGNATURE — STALL PLATE ============
    Every Starfall artifact ends with one. Stall brass appears here and on
@@ -181,8 +232,9 @@
 .signature { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 56px; }
 .plate {
   position: relative; flex: none;
-  min-width: 250px; padding: 14px 40px;
-  border: 2px solid var(--stallbrass); border-radius: 3px;
+  min-width: 260px; padding: 15px 42px 16px;
+  border: 2px solid var(--stallbrass); border-radius: 4px;
+  box-shadow: inset 0 0 0 3px var(--bg-inset), inset 0 0 0 4px var(--stallbrass);   /* the engraved inner line */
   background: var(--bg-inset);
   text-align: center;
 }
@@ -192,27 +244,27 @@
   border-radius: 50%; border: 1.5px solid var(--stallbrass);
   background: linear-gradient(45deg, transparent 42%, var(--stallbrass) 42% 58%, transparent 58%);
 }
-.plate::before { left: 12px; }
-.plate::after  { right: 12px; }
-.plate .p-label { display: block; font-family: var(--font-label); font-weight: 600; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--text-2); }
-.plate .p-name  { display: block; font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.2; color: var(--text); margin: 3px 0 2px; }
-.plate .p-loc   { display: block; font-family: var(--font-label); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.plate::before { left: 14px; }
+.plate::after  { right: 14px; }
+.plate .p-label { display: block; font-family: var(--font-label); font-weight: 700; font-size: 12.5px; letter-spacing: .18em; color: var(--text-2); }
+.plate .p-name  { display: block; font-family: var(--font-display); font-size: 20px; line-height: 1.2; color: var(--text); margin: 2px 0 1px; }
+.plate .p-loc   { display: block; font-family: var(--font-label); font-weight: 500; font-size: 12.5px; letter-spacing: .14em; color: var(--text-2); }
 
-/* Four-cell strip: PROJECT · REV · DATE · DRAWN */
+/* Four-cell strip: Project · Rev · Date · Drawn */
 .meta {
   display: grid; grid-template-columns: repeat(4, auto);
-  border: 1px solid var(--line-strong);
-  font-family: var(--font-label); font-variant-numeric: tabular-nums;
+  border-top: 3px double var(--line-strong); border-bottom: 3px double var(--line-strong);
+  font-family: var(--font-data); font-variant-numeric: lining-nums tabular-nums;
 }
-.meta > div { padding: 8px 14px; border-left: 1px solid var(--line); }
-.meta > div:first-child { border-left: 0; }
-.meta .k { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
-.meta .v { display: block; font-size: 14px; color: var(--text); }
-.meta .rev .v { color: var(--stallbrass); font-weight: 600; }
+.meta > div { padding: 7px 16px 8px; border-left: 1.5px dotted var(--line-strong); }
+.meta > div:first-child { border-left: 0; padding-left: 2px; }
+.meta .k { display: block; font-family: var(--font-label); font-size: 13.5px; font-weight: 700; letter-spacing: .1em; color: var(--text-2); }
+.meta .v { display: block; font-size: 16px; color: var(--text); }
+.meta .rev .v { color: var(--stallbrass); font-weight: 700; }
 
 @media (max-width: 560px) {
   .meta { grid-template-columns: repeat(2, auto); }
-  .meta > div:nth-child(3) { border-left: 0; }
+  .meta > div:nth-child(3) { border-left: 0; padding-left: 2px; }
 }
 
 /* ============ PRINT ============
@@ -221,12 +273,12 @@
 @media print {
   [data-theme="starfall"] {
     --bg: #FFFFFF; --bg-panel: #FFFFFF; --bg-inset: #F3F0E6;
-    --line: #CFC8B1; --line-strong: #A9A188;
-    --text: #1B2030; --text-2: #4C5060; --text-3: #6F7280;
-    --saddle: #7A4A2A; --kicker: #A3302B; --timothy: #456530; --stallbrass: #7D6226;
+    --line: #CDC7B3; --line-strong: #A39C87;
+    --text: #1F2330; --text-2: #4C5060; --text-3: #6F7280;
+    --saddle: #6D4D37; --kicker: #90423E; --timothy: #475D38; --stallbrass: #6F5D34;
   }
   [data-theme="starfall"] * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  [data-theme="starfall"] body { font-size: 11pt; }
+  [data-theme="starfall"] body { font-size: 12pt; }
   .no-print { display: none !important; }
   .panel, .callout, .signature, .table tr { break-inside: avoid; }
 }

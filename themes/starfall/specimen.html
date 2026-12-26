@@ -6,7 +6,7 @@
 <title>Starfall Theme Specimen</title>
 <meta name="claude:search" content="Specimen page for Starfall, a visual theme with a light shade called Hayloft and a dark shade called Night Check. It shows the color tokens, type, night sky banner, panels, stall card rows, status ribbons, a table, callouts and the brass stall plate signature. A button switches between the two shades. A style guide or theme reference sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="starfall.css">
 <style>
   /* Specimen-only layout. Not part of the theme. */
@@ -14,10 +14,13 @@
   .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
   .sw { border: 1px solid var(--line); background: var(--bg-panel); }
   .sw i { display: block; height: 52px; }
-  .sw b, .sw span { display: block; padding: 0 10px; font-family: var(--font-label); }
-  .sw b { font-weight: 600; font-size: 13px; padding-top: 8px; }
-  .sw span { font-size: 12px; color: var(--text-2); padding-bottom: 8px; }
-  .toggle { font: 600 12px var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--starlight); background: transparent; border: 1px solid #5A6076; padding: 8px 14px; cursor: pointer; margin-top: 24px; }
+  .sw { border: 1.5px solid var(--line-strong); border-radius: 3px; overflow: hidden; }
+  .sw b, .sw span { display: block; padding: 0 10px; }
+  .sw b { font-family: var(--font-label); font-weight: 700; font-size: 16px; letter-spacing: .06em; padding-top: 6px; }
+  .sw span { font-family: var(--font-data); font-size: 14.5px; color: var(--text-2); padding-bottom: 8px; }
+  .hero .btn { margin-top: 26px; }
+  .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 24px; align-items: end; }
+  .form .row { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-family: var(--font-data); font-size: 16.5px; }
   section.block { margin-top: 8px; }
   .panel p:last-child, .callout p { margin: 0; }
 </style>
@@ -26,10 +29,10 @@
 <section class="hero">
   <div class="sky" aria-hidden="true"></div>
   <div class="wrap" style="padding-bottom:0">
-    <div class="eyebrow">SHS · Theme Specimen · Rev A</div>
+    <div class="eyebrow">SHS · Theme Specimen · Rev B</div>
     <h1>Starfall Hill Stables</h1>
     <p class="lede">A theme drawn from the tack room and the sky over the hill. Oat straw by day, the night check after dark.</p>
-    <button class="toggle no-print" id="shade" aria-label="Switch shade">Switch To Night Check</button>
+    <button class="btn no-print" id="shade" aria-label="Switch shade">Switch To Night Check</button>
   </div>
 </section>
 
@@ -83,10 +86,29 @@
     <hr class="section-rule">
     <div class="eyebrow">Prose And Callouts</div>
     <h2>Body Text Is Set To Be Read And Printed</h2>
-    <p>Agreements, waivers and barn rules run long, so prose is set in Literata at a size that holds up on paper. Headings, labels and every number are Work Sans. Heights are written in hands, where 15.2 means fifteen hands and two inches.</p>
+    <p>Agreements, waivers and barn rules run long, so prose is set in Alegreya, a calligraphic book face, with figures that sit in the line like 1983 and 2026. Headings are Young Serif. Labels are true small caps. Heights are written in hands, where 15.2 means fifteen hands and two inches.</p>
     <div class="grid">
       <div class="callout risk"><h3>Risk</h3><p>A red ribbon in a tail means the horse kicks. The same red marks what can hurt: an overdue item, a cost that decides something.</p></div>
       <div class="callout rec"><h3>Recommended</h3><p>Timothy green marks what is settled: paid, sound, signed, the option to take.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <hr class="section-rule">
+    <div class="eyebrow">Controls</div>
+    <h2>A Paper Form And An Engraved Plate</h2>
+    <div class="panel">
+      <form class="form" onsubmit="return false">
+        <label class="field"><span>Horse</span><input id="f-horse" type="text" placeholder="Barn name"></label>
+        <label class="field"><span>Service</span><select id="f-service"><option>Full Board</option><option>Pasture Board</option><option>Lesson</option></select></label>
+        <label class="field"><span>Start Date</span><input id="f-date" type="date"></label>
+        <div class="row">
+          <label><input id="f-waiver" type="checkbox" checked> Waiver signed</label>
+          <span style="flex:1"></span>
+          <button class="btn" type="button">Save Draft</button>
+          <button class="btn primary" type="button">Add Boarder</button>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -98,7 +120,7 @@
     </div>
     <div class="meta">
       <div><span class="k">Project</span><span class="v">Starfall Theme</span></div>
-      <div class="rev"><span class="k">Rev</span><span class="v">A</span></div>
+      <div class="rev"><span class="k">Rev</span><span class="v">B</span></div>
       <div><span class="k">Date</span><span class="v">2026-12-26</span></div>
       <div><span class="k">Drawn</span><span class="v">JDC</span></div>
     </div>
