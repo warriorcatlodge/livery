@@ -25,7 +25,7 @@ Set on the root: `data-theme="starfall" data-shade="hayloft|nightcheck"`.
 
 **Hayloft** is oat straw in loft light: a dry yellow-grey, never white, never Solera's parchment. **Night Check** is the last walk through the barn before bed: the sky over the hill, blue-black. The two shades share one idea: Hayloft's ink is Night Check's ground, so the night is the ink by day and the page by night.
 
-Ink on ground is 12.4:1 (Hayloft) and 14.7:1 (Night Check). Every accent clears 4.5:1 on ground, panel and inset in both shades. Ink annotation is about 3.9:1 on Hayloft ground and is annotation only.
+Ink on ground is 12.5:1 (Hayloft) and 14.7:1 (Night Check). Every accent clears 4.5:1 on ground, panel and inset in both shades. Ink annotation is 3.8:1 on Hayloft ground and is annotation only.
 
 The accents are worn, not fresh: leather that has been oiled for years, a ribbon that has hung in the tack room, hay in the loft since August. Rev A's were a notch more saturated and read as too bold on Hayloft. Do not brighten them.
 
