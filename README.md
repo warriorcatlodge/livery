@@ -11,6 +11,7 @@ skill in `warriorcatlodge/skills` only points here.
 | Toolpath | `themes/toolpath/toolpath.css` | `darwinModules.toolpath`, `themes/toolpath/macos` (scripts) | `themes/toolpath/windows` | `themes/toolpath/omarchy` | PNG, Dynamic Desktop HEIC |
 | Benchmark | `themes/benchmark/benchmark.css` | | | | |
 | Bricky | `themes/bricky/bricky.css` (print-first) | | | | |
+| Starfall | `themes/starfall/starfall.css`, `starfall-sky.js` | | | | |
 
 ## Mac, with nix-darwin and home-manager
 

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="starfall" data-shade="hayloft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Theme Specimen</title>
+<meta name="claude:search" content="Specimen page for Starfall, a visual theme with a light shade called Hayloft and a dark shade called Night Check. It shows the color tokens, type, night sky banner, panels, stall card rows, status ribbons, a table, callouts and the brass stall plate signature. A button switches between the two shades. A style guide or theme reference sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="starfall.css">
+<style>
+  /* Specimen-only layout. Not part of the theme. */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+  .sw { border: 1px solid var(--line); background: var(--bg-panel); }
+  .sw i { display: block; height: 52px; }
+  .sw b, .sw span { display: block; padding: 0 10px; font-family: var(--font-label); }
+  .sw b { font-weight: 600; font-size: 13px; padding-top: 8px; }
+  .sw span { font-size: 12px; color: var(--text-2); padding-bottom: 8px; }
+  .toggle { font: 600 12px var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--starlight); background: transparent; border: 1px solid #5A6076; padding: 8px 14px; cursor: pointer; margin-top: 24px; }
+  section.block { margin-top: 8px; }
+  .panel p:last-child, .callout p { margin: 0; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap" style="padding-bottom:0">
+    <div class="eyebrow">SHS · Theme Specimen · Rev A</div>
+    <h1>Starfall Hill Stables</h1>
+    <p class="lede">A theme drawn from the tack room and the sky over the hill. Oat straw by day, the night check after dark.</p>
+    <button class="toggle no-print" id="shade" aria-label="Switch shade">Switch To Night Check</button>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="block" style="margin-top:28px">
+    <div class="eyebrow">Tokens</div>
+    <h2>Four Accents, Each With One Job</h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--saddle)"></i><b>Saddle</b><span>Structure, measure</span></div>
+      <div class="sw"><i style="background:var(--kicker)"></i><b>Kicker</b><span>Risk, cost, overdue</span></div>
+      <div class="sw"><i style="background:var(--timothy)"></i><b>Timothy</b><span>Paid, sound, settled</span></div>
+      <div class="sw"><i style="background:var(--stallbrass)"></i><b>Stall Brass</b><span>Signature only</span></div>
+      <div class="sw"><i style="background:var(--bg-inset)"></i><b>Ground</b><span>Ground, panel, inset</span></div>
+      <div class="sw"><i style="background:var(--text)"></i><b>Ink</b><span>The night sky, as ink</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <hr class="section-rule">
+    <div class="eyebrow">Panels And Rows</div>
+    <h2>Stall Card And Purchase Log</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>Stall 4 · Juniper</h3>
+        <dl class="stall">
+          <div><dt>Height</dt><dd>15.2 hh</dd></div>
+          <div><dt>Feed</dt><dd>2 flakes timothy, AM and PM</dd></div>
+          <div><dt>Turnout</dt><dd>East paddock, days</dd></div>
+          <div><dt>Farrier</dt><dd><span class="status ok">Done 12-18</span></dd></div>
+          <div><dt>Vaccines</dt><dd><span class="status risk">Due 01-15</span></dd></div>
+          <div><dt>Board</dt><dd><span class="status">Invoiced</span></dd></div>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>Startup Purchases</h3>
+        <table class="table">
+          <thead><tr><th>Date</th><th>Vendor</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>12-22</td><td>Feed store</td><td class="num">184.20</td></tr>
+            <tr><td>12-23</td><td>Fence supply</td><td class="num">1,240.00</td></tr>
+            <tr><td>12-26</td><td>LLC filing</td><td class="num">99.00</td></tr>
+            <tr class="total"><td>Total</td><td></td><td class="num">1,523.20</td></tr>
+          </tbody>
+        </table>
+        <p class="annotation" style="margin-top:10px">Sample figures for the specimen only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <hr class="section-rule">
+    <div class="eyebrow">Prose And Callouts</div>
+    <h2>Body Text Is Set To Be Read And Printed</h2>
+    <p>Agreements, waivers and barn rules run long, so prose is set in Literata at a size that holds up on paper. Headings, labels and every number are Work Sans. Heights are written in hands, where 15.2 means fifteen hands and two inches.</p>
+    <div class="grid">
+      <div class="callout risk"><h3>Risk</h3><p>A red ribbon in a tail means the horse kicks. The same red marks what can hurt: an overdue item, a cost that decides something.</p></div>
+      <div class="callout rec"><h3>Recommended</h3><p>Timothy green marks what is settled: paid, sound, signed, the option to take.</p></div>
+    </div>
+  </section>
+
+  <div class="signature">
+    <div class="plate">
+      <span class="p-label">Starfall Hill Stables</span>
+      <span class="p-name">Theme Specimen</span>
+      <span class="p-loc">Licking County · Ohio</span>
+    </div>
+    <div class="meta">
+      <div><span class="k">Project</span><span class="v">Starfall Theme</span></div>
+      <div class="rev"><span class="k">Rev</span><span class="v">A</span></div>
+      <div><span class="k">Date</span><span class="v">2026-12-26</span></div>
+      <div><span class="k">Drawn</span><span class="v">JDC</span></div>
+    </div>
+  </div>
+</div>
+<script src="starfall-sky.js"></script>
+<script>
+  const root = document.documentElement, btn = document.getElementById('shade');
+  btn.addEventListener('click', () => {
+    const night = root.dataset.shade !== 'nightcheck';
+    root.dataset.shade = night ? 'nightcheck' : 'hayloft';
+    btn.textContent = night ? 'Switch To Hayloft' : 'Switch To Night Check';
+  });
+</script>
+</body>
+</html>
