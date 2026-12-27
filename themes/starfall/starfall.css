@@ -1,5 +1,5 @@
 /* ============================================================
-   STARFALL — Rev B
+   STARFALL — Rev C
    Starfall Hill Stables theme · JDC
    Usage: <html data-theme="starfall" data-shade="hayloft">
           shades: "hayloft" (light, default) | "nightcheck" (dark)
@@ -142,8 +142,8 @@ th, .data { font-family: var(--font-data); font-variant-numeric: lining-nums tab
 .hero .sky { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .hero .sky svg { position: absolute; left: 0; width: 100%; }
 .hero .sky .stars { top: 0; height: 100%; }
-.hero .sky .hill  { bottom: -1px; height: 96px; }
-@media (max-width: 560px) { .hero .sky .meteor { opacity: .4; } .hero .sky .hill { height: 64px; } .hero { padding: 44px 0 96px; } }
+.hero .sky .hill  { bottom: -1px; height: 118px; }
+@media (max-width: 560px) { .hero .sky .meteor { opacity: .4; } .hero .sky .hill { height: 84px; } .hero { padding: 44px 0 96px; } }
 .hero > :not(.sky) { position: relative; z-index: 1; }
 [data-theme="starfall"] .hero h1 { color: var(--starlight); }
 .hero .eyebrow { color: #BF9A78; }
@@ -187,6 +187,34 @@ th, .data { font-family: var(--font-data); font-variant-numeric: lining-nums tab
 }
 .status.risk { color: var(--kicker); }
 .status.ok   { color: var(--timothy); }
+
+/* ============ HORSESHOE LIST ============
+   Bullets are horseshoes, heels up. <ul class="shod"> */
+.shod { list-style: none; margin: 0 0 1em; padding: 0; }
+.shod li { position: relative; padding-left: 26px; margin: .3em 0; }
+.shod li::before, .shoe {
+  content: ""; display: inline-block; width: 12px; height: 12px;
+  border: 2.5px solid var(--saddle); border-top: 0; border-radius: 0 0 7px 7px;
+}
+.shod li::before { position: absolute; left: 2px; top: .42em; }
+
+/* ============ SHOW ROSETTE ============
+   The one pick on a page: the recommended option, the best in class.
+   One per page at most. Pleated disc, two tails, timothy by default.
+   <span class="rosette" role="img" aria-label="Recommended"></span> */
+.rosette { position: relative; display: inline-block; width: 30px; height: 42px; vertical-align: middle; color: var(--timothy); flex: none; }
+.rosette::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; z-index: 1;
+  background: radial-gradient(circle, var(--bg-panel) 0 22%, currentColor 23% 100%);
+  clip-path: polygon(50.0% 0.0%, 58.4% 7.8%, 69.1% 3.8%, 73.9% 14.2%, 85.4% 14.6%, 85.8% 26.1%, 96.2% 30.9%, 92.2% 41.6%, 100.0% 50.0%, 92.2% 58.4%, 96.2% 69.1%, 85.8% 73.9%, 85.4% 85.4%, 73.9% 85.8%, 69.1% 96.2%, 58.4% 92.2%, 50.0% 100.0%, 41.6% 92.2%, 30.9% 96.2%, 26.1% 85.8%, 14.6% 85.4%, 14.2% 73.9%, 3.8% 69.1%, 7.8% 58.4%, 0.0% 50.0%, 7.8% 41.6%, 3.8% 30.9%, 14.2% 26.1%, 14.6% 14.6%, 26.1% 14.2%, 30.9% 3.8%, 41.6% 7.8%);
+}
+.rosette::after {
+  content: ""; position: absolute; left: 6px; top: 20px; width: 18px; height: 22px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 79% 80%, 58% 100%, 58% 0, 42% 0, 42% 100%, 21% 80%, 0 100%);
+  opacity: .8;
+}
+.rosette.risk { color: var(--kicker); }
 
 /* ============ TABLE ============
    A ledger: double rule under the head, and the bookkeeper's double

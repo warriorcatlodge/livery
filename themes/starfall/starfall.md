@@ -1,4 +1,4 @@
-# Starfall — Rev B
+# Starfall — Rev C
 
 Derived from the tack room at Starfall Hill Stables and the sky over its hill. Benchmark is the parcel; Starfall is the business that runs on it. Every element traces to leather, hay, show ribbons, a stall door, or the night sky the place is named for. Extend from the same source.
 
@@ -73,11 +73,15 @@ These are what make it recognizable. Colors alone are not the theme.
 
 **Saddle stitch.** Every panel is a leather patch: a firm 1.5px edge with a 4px radius, and a row of saddle stitching 5px inside it on all four sides. (Toolpath has a top-right bracket and Benchmark a top-left tick. Starfall has neither.)
 
-**Starfall hero.** The hero is night in both shades: a sky gradient, a seeded star field, three meteors falling on one radiant toward the lower left, and the hill cut from the page ground so the page rises into the sky. `starfall-sky.js` draws it as SVG into `<div class="sky" aria-hidden="true">`. Nothing moves. The seed is fixed, so every artifact shows the same sky; change it only on purpose. Three meteors, never more: more is a screensaver.
+**Starfall hero.** The hero is night in both shades: a sky gradient, a seeded star field, three meteors falling on one radiant toward the lower left, and the hill cut from the page ground so the page rises into the sky. A three-board fence runs along the crest from mid-hill off the right edge, in silhouette. `starfall-sky.js` draws it as SVG into `<div class="sky" aria-hidden="true">`. Nothing moves. The seed is fixed, so every artifact shows the same sky; change it only on purpose. Three meteors, never more: more is a screensaver.
 
 **Stall card rows.** Key and value on a dotted ledger line, as on the card hung on a stall door: `<dl class="stall">`. Use for any key/value content. Totals take the kicker double underline and kicker text.
 
 **Tail-ribbon status.** Status is a small forked ribbon plus text, never color alone: `Due 01-15`, `Paid`, `Vet Hold`, in small caps. Saddle is neutral, kicker is risk, timothy is settled.
+
+**Horseshoe list.** `<ul class="shod">` sets bullets as horseshoes in saddle, heels up. `<i class="shoe">` is the same mark inline. Use it for ordinary lists in prose; numbered steps stay numbered.
+
+**Show rosette.** `<span class="rosette" role="img" aria-label="Recommended">` is a pleated rosette with two tails, timothy by default. It marks the one pick on a page: the recommended option, the best in class. One per page at most, or it stops meaning first place.
 
 **Heights in hands.** A horse's height is written in hands, `15.2 hh`. The digit after the point is inches, 0 to 3, so `15.2` is fifteen hands two inches and `15.5` does not exist. Never convert to a decimal.
 
@@ -105,3 +109,4 @@ Status uses a ribbon plus a label. Focus-visible rings in kicker on all interact
 
 - **Rev A** — first cut: Work Sans and Literata, single hairlines, stitch on the panel's top edge only.
 - **Rev B** — Jeff: not distinctive enough, Hayloft colors a bit bold, strokes, fonts and controls too sterile; go old world by a touch and desaturate one notch. Accents desaturated by about a third in both shades. Type moved to Young Serif, Alegreya and Alegreya Sans with true small caps. Double, dotted and star rules replace hairlines. Stitching runs all the way round the panel. Buttons and form fields defined.
+- **Rev C** — Jeff: a few more equine flourishes. Added the board fence on the hill, horseshoe list bullets and the show rosette. Nothing else changed.
